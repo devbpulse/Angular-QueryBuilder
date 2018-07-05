@@ -3,12 +3,12 @@
   "description": "AOT/JIT/UMD build demo of angular library seed",
   "license": "MIT",
   "scripts": {
-    "build": "npm run build:aot && npm run build:jit && npm run build:umd",
-    "build:aot": "npm run build:aot:compile && npm run build:aot:bundle",
-    "build:aot:bundle": "webpack --config esm/webpack-aot.config.js --bail",
-    "build:aot:compile": "node_modules/.bin/ngc -p esm/tsconfig-aot.json",
-    "build:jit": "webpack --config esm/webpack.config.js --bail",
-    "build:umd": "npm run clean:umd && copyfiles --up 2 \"../dist/index.umd.*\" umd/lib",
+    "build": "node init && npm run build:aot && npm run build:jit && npm run build:umd",
+    "build:aot": "node init && npm run build:aot:compile && npm run build:aot:bundle",
+    "build:aot:bundle": "node init && webpack --config esm/webpack-aot.config.js --bail",
+    "build:aot:compile": "node init && node_modules/.bin/ngc -p esm/tsconfig-aot.json",
+    "build:jit": "node init && webpack --config esm/webpack.config.js --bail",
+    "build:umd": "node init && npm run clean:umd && copyfiles --up 2 \"../dist/index.umd.*\" umd/lib",
     "clean:all": "npm run clean:tmp && rimraf node_modules",
     "clean:tmp": "npm run clean:esm:aot && npm run clean:esm:jit && npm run clean:umd && rimraf esm/dist",
     "clean:esm:aot": "npm run clean:esm:tmp && rimraf esm/dist/aot",
@@ -19,7 +19,7 @@
     "prebuild:aot": "npm run clean:esm:aot && npm run copy-lib",
     "prebuild:jit": "npm run clean:esm:jit && npm run copy-lib",
     "prestart": "npm run clean:esm:jit && npm run copy-lib",
-    "start": "concurrently --raw \"gulp copy-lib:watch\" \"webpack-dev-server --open --watch --config esm/webpack.config.js\""
+    "start": "node init && concurrently --raw \"gulp copy-lib:watch\" \"webpack-dev-server --open --watch --config esm/webpack.config.js\""
   },
   "dependencies": {
     "@angular/animations": "4.4.4",

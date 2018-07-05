@@ -9,7 +9,6 @@ yarn-error.log
 .idea/
 
 # VS Code
-.vscode/
 
 # Windows
 Thumbs.db
@@ -23,3 +22,4 @@ coverage/
 dist
 docs
 tmp
+config.bat
