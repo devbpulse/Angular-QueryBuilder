@@ -10,7 +10,6 @@ yarn-error.log
 .idea/
 
 # VS Code
-.vscode/
 
 # Windows
 Thumbs.db
@@ -26,3 +25,4 @@ docs
 tmp
 lib
 .ignore
+config.bat
